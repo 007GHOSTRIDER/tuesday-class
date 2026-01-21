@@ -8,18 +8,30 @@ function TodoListApp() {
 
     const addTodo = (event) => {
       event.preventDefault()
-      // window.alert(`Form Submitted with: ${todoToAdd}`)
-      const newTodoList = [...todos, todoToAdd]
-      // newTodoList.push(todoToAdd)
+      const newTodo = {
+        text: todoToAdd,
+        isCompleted: false
+      }
+      const newTodoList = [...todos, newTodo]
       setTodos(newTodoList)
       setTodoToAdd('')
     }
 
+    const toggleCompleted = (index) => {
+      const todoToUpdate = todos[index]
+      
+      const newTodosArr = [
+        ...todos.slice(0, index),
+        {...todoToUpdate, isCompleted: !todoToUpdate.isCompleted}, 
+         ...todos.slice(index + 1)
+        ]
+      setTodos(newTodosArr)
+    }
 
   return (
     <div>
       <TodoListForm todoToAdd={todoToAdd} addTodo={addTodo} setTodoToAdd={setTodoToAdd}/>
-      <TodoListItems todos={todos} />
+      <TodoListItems todos={todos} toggleCompleted={toggleCompleted}/>
     </div>
   )
 }

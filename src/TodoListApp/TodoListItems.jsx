@@ -1,21 +1,20 @@
-function TodoListItems({todos}) {
-  console.log(todos)
-
+function TodoListItems({todos, toggleCompleted}) {
 
   return (
-  
     <ul>
-
       {todos.map((todo, index) => {
+        const {text, isCompleted} = todo
         return (
-          <li key={`todo-item-${index}`}>{todo}</li>
+          <li 
+          style={{ textDecoration: `${isCompleted ? 'line-through' : 'initial'}`}} 
+          key={`todo-item-${index}`} 
+          onClick={() => toggleCompleted(index)}>
+            {text}
+          </li>
         )
       })}
-    </ul>
- 
- 
+    </ul> 
   );
 }
-
 
 export default TodoListItems
