@@ -1,5 +1,7 @@
 import Picture from "./Picture"
 import TodoListApp from "./TodoListApp/TodoListApp"
+import CountdownTimerFunc from "./funcBasedComponent"
+import CountdownTimer from "./classBasedComponent"
 
 function App() {
 
@@ -9,6 +11,8 @@ function App() {
       <Picture imgUrl="https://placehold.co/200x100" altTagText="Placeholder"/>
       <Picture imgUrl="https://placehold.co/200x100" altTagText='Placeholder' /> */}
       <TodoListApp />
+      {/* <CountdownTimer /> */}
+      {/* <CountdownTimerFunc /> */}
     </div>
 )
   

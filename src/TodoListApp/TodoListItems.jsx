@@ -1,4 +1,4 @@
-function TodoListItems({todos}) {
+function TodoListItems({todos, toggleCompleted}) {
   console.log(todos)
 
 
@@ -7,8 +7,9 @@ function TodoListItems({todos}) {
     <ul>
 
       {todos.map((todo, index) => {
+        const {text} = todo
         return (
-          <li key={`todo-item-${index}`}>{todo}</li>
+          <li style={{textDecoration: `${todo.isCompleted ? 'line-through' : 'initial'}`}} key={`todo-item-${index}`} onClick={() => toggleCompleted(index)}>{text}</li>
         )
       })}
     </ul>
